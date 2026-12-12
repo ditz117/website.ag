@@ -1,0 +1,241 @@
+/* Custom Styles — Glossy Emerald Cinematic Stage */
+
+/* Smooth Continuous Right-to-Left Marquee */
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 22s linear 0s infinite;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 100vw;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Album Tabs */
+.album-tab {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.album-tab:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.album-tab.active {
+  background: linear-gradient(135deg, #1d4ed8 0%, #be123c 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(190, 18, 60, 0.3);
+}
+
+/* Hide scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Background Animated Photo Wall */
+.bg-photo-row {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+.bg-photo-row.scroll-left {
+  animation: bgScrollLeft var(--bg-dur, 48s) linear infinite;
+}
+
+.bg-photo-row.scroll-right {
+  animation: bgScrollRight var(--bg-dur, 54s) linear infinite;
+}
+
+.bg-photo-tile {
+  width: 125px;
+  height: 160px;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  opacity: 0.78;
+  filter: brightness(0.92) contrast(1.06) saturate(1.08);
+}
+
+@media (min-width: 640px) {
+  .bg-photo-tile {
+    width: 160px;
+    height: 205px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bg-photo-tile {
+    width: 190px;
+    height: 235px;
+  }
+}
+
+@keyframes bgScrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bgScrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Floating Memory Photo Cards on Stage (Spotlight -> 12-Point Heart Formation) */
+.floating-memory {
+  position: absolute;
+  width: 72px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(16, 52, 37, 0.92), rgba(5, 22, 15, 0.94));
+  border: 1px solid rgba(110, 231, 183, 0.24);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  left: var(--m-left, 50%);
+  top: var(--m-top, 48%);
+  transform: translate(-50%, -50%) scale(0.7);
+  pointer-events: none;
+  transition:
+    left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .floating-memory {
+    width: 98px;
+    border-radius: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .floating-memory {
+    width: 112px;
+    left: var(--d-left, 72%);
+    top: var(--d-top, 48%);
+  }
+}
+
+@media (min-width: 1280px) {
+  .floating-memory {
+    width: 126px;
+  }
+}
+
+/* Saat lirik aktif: tampil besar di spotlight (HP/iPad: tengah 50%, Laptop/Desktop: kanan 72%) */
+.floating-memory.is-current {
+  opacity: 1;
+  left: 50% !important;
+  top: 48% !important;
+  transform: translate(-50%, -50%) scale(1.38) rotate(0deg);
+  pointer-events: auto;
+  border-color: rgba(52, 211, 153, 0.9);
+  box-shadow: 0 0 42px rgba(16, 185, 129, 0.48), 0 24px 55px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  z-index: 25;
+}
+
+@media (min-width: 1024px) {
+  .floating-memory.is-current {
+    left: 72% !important;
+    top: 48% !important;
+  }
+}
+
+/* Setelah lirik berikutnya masuk: bergeser menyusun formasi Love 12 titik */
+.floating-memory.in-heart {
+  opacity: 0.92;
+  transform: translate(-50%, -50%) scale(0.76) rotate(var(--rot, 0deg));
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.floating-memory.in-heart:hover {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.05) rotate(0deg);
+  border-color: rgba(52, 211, 153, 0.85);
+  z-index: 30;
+}
+
+@keyframes floatDrift {
+  0% {
+    transform: translate(0px, 0px) rotate(var(--rot, -3deg));
+  }
+  50% {
+    transform: translate(18px, -22px) rotate(calc(var(--rot, -3deg) * -0.5));
+  }
+  100% {
+    transform: translate(-14px, 14px) rotate(var(--rot, 3deg));
+  }
+}
+
+/* Shopee-style Dark Card Hover */
+.photo-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(225, 29, 72, 0.5);
+  box-shadow: 0 14px 30px -10px rgba(225, 29, 72, 0.25);
+}
+
+/* Heart pop */
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.heart-pop {
+  animation: heartPop 0.28s ease-out;
+}
